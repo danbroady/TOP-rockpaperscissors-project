@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
@@ -31,10 +31,12 @@
 
     <!-- ROUND INFO -->
     <div class="round-info">
-        <p id="title">Round</p>
-        <p id="count">0</p>
-        <p id="result"></p>
-        <p id="details"><em></em></p>
+        <div class="round-card">
+            <p id="title">Round</p>
+            <p id="count">0</p>
+        </div>
+        <p id="result">&nbsp</p>
+        <p id="details"><em>&nbsp</em></p>
     </div>
    
     <!-- GAMEPLAY -->
@@ -42,20 +44,20 @@
         <p>Take your pick</p>
         <div class="player-btns">
             <div class="btn-container">
-                <a id="fire" href="#"><img src="./images/fire.svg" style="width:250px"></a>
+                <a id="fire" href="#"><img id="fire-img" src="./images/fire.svg" style="width:250px"></a>
             </div>
             <div class="btn-container">
                 <a id="water" href="#"><img id="water-img" src="./images/water.svg" style="width:220px"></a>
             </div>
             <div class="btn-container">
-                <a id="grass" href="#"><img id="grass-img"src="./images/grass.svg" style="width:200px"></a>
+                <a id="grass" href="#"><img id="grass-img" src="./images/grass.svg" style="width:200px"></a>
             </div>
         </div>
     </div>
 
     <!-- FINAL RESULT -->
     <div class="final-result">
-        <h2 id="result"><strong></strong></h2>
+        <h2><strong>&nbsp</strong></h2>
     </div>
 
 

@@ -1,91 +1,121 @@
+// Set scores on loading
+let playerScore = document.querySelector('#player-score');
+let computerScore = document.querySelector('#computer-score');
+
+let playerCounter = 0;
+let computerCounter = 0;
+
+playerScore.textContent = playerCounter;
+computerScore.textContent = computerCounter;
+
+// Other element queries
+let roundCount = document.querySelector('#count');
+let roundResult = document.querySelector('.round-info #result');
+let roundDetails = document.querySelector('#details')
+let finalResult = document.querySelector('h2');
+
+let roundCounter = 0;
+
+
 // Computer choice logic
 function getComputerChoice(){
     switch (Math.floor(Math.random()*3)){
         case 0:
-            return "fire";
+            return "Fire";
             break;
         case 1:
-            return "water";
+            return "Water";
             break;
         case 2:
-            return "grass";
+            return "Grass";
             break;
     }
 }
 
+
 // Player input
-function getPlayerChoice(){
-    let player = prompt("Your move. Fire, Water or Grass?");
-    return player;
+let btnFire = document.querySelector('#fire');
+let btnWater = document.querySelector('#water');
+let btnGrass = document.querySelector('#grass');
+
+btnFire.addEventListener('mouseup', () => playRound("Fire"))
+btnWater.addEventListener('mouseup', () => playRound("Water"))
+btnGrass.addEventListener('mouseup', () => playRound("Grass"))
+
+// Individual round logic
+function playRound(playerSelection){
+    if (playerCounter==5 || computerCounter==5){
+        roundCounter = 0;
+        playerCounter = 0;
+        playerScore.textContent = playerCounter;
+        computerCounter = 0;
+        computerScore.textContent = computerCounter;
+        finalResult.textContent = "";
+    }
+    roundCounter++;
+    roundCount.textContent = roundCounter;
+    let computerSelection = getComputerChoice();
+    switch (playerSelection){
+        case "Fire":
+            if (computerSelection == "Water"){
+                playerLoss()
+            } else if (computerSelection == "Grass"){
+                playerWin()
+            } else{
+                playerDraw()
+            }
+            break;
+        case "Water":
+            if (computerSelection == "Grass"){
+                playerLoss()
+            } else if (computerSelection == "Fire"){
+                playerWin()
+            } else{
+                playerDraw()
+            }
+            break;
+        default:
+            if (computerSelection == "Fire"){
+                playerLoss()
+            } else if (computerSelection == "Water"){
+                playerWin()
+            } else{
+                playerDraw()
+            }
+            break;
+    }
+
+    // Round result functions
+    function playerLoss(){
+        roundResult.textContent = `You lose!`;
+        roundDetails.textContent = `${computerSelection} beats ${playerSelection}`;
+        computerCounter++;
+        computerScore.textContent = computerCounter;
+        endgameCheck(playerCounter, computerCounter);
+    }
+    function playerWin(){
+        roundResult.textContent = `You win!`;
+        roundDetails.textContent = `${playerSelection} beats ${computerSelection}`;
+        playerCounter++;
+        playerScore.textContent = playerCounter;
+        endgameCheck(playerCounter, computerCounter);
+    }
+    function playerDraw(){
+        roundResult.textContent = `Draw!`;
+        roundDetails.textContent = `${playerSelection} ties with ${computerSelection}`;
+        return;
+    }
 }
 
-// Play game
-playGame();
-function playGame(){
-    let playerScore = 0;
-    let computerScore = 0;
 
-    // Individual round logic
-    function playRound(){
-        let playerSelection = getPlayerChoice().toLowerCase();
-        let computerSelection = getComputerChoice().toLowerCase();  
-
-        switch (playerSelection){
-            case "fire":
-                if (computerSelection == "water"){
-                    playerLoss()
-                } else if (computerSelection == "grass"){
-                    playerWin()
-                } else{
-                    playerDraw()
-                }
-                break;
-            case "water":
-                if (computerSelection == "grass"){
-                    playerLoss()
-                } else if (computerSelection == "fire"){
-                    playerWin()
-                } else{
-                    playerDraw()
-                }
-                break;
-            default:
-                if (computerSelection == "fire"){
-                    playerLoss()
-                } else if (computerSelection == "water"){
-                    playerWin()
-                } else{
-                    playerDraw()
-                }
-                break;
+// Final result
+function endgameCheck(pCount, cCount) {
+    if (pCount==5 | cCount==5){
+        if (pCount > cCount){
+            finalResult.textContent = "WINNER";
+        } else {
+            finalResult.textContent = "LOSER";
         }
-        console.log(`Player: ${playerScore}  |  Computer: ${computerScore}`);
-
-        // Round result functions
-        function playerLoss(){ // Loss
-            console.log(`You lose! ${computerSelection} beats ${playerSelection}`);
-            computerScore++;
-        }
-        function playerWin(){ // Win
-            console.log(`You win! ${playerSelection} beats ${computerSelection}`);
-            playerScore++;
-        }
-        function playerDraw(){ // Draw
-            console.log(`Draw! ${playerSelection} matches ${computerSelection}`)
-            return;
-        }
-    }
-    
-    // Game loop
-    // while (playerScore<5 && computerScore<5){
-    //     playRound() // Play rounds until one player scores 5 points
-    // }
-
-    // Final result
-    if (playerScore > computerScore){
-        console.log("You win!");
-    } else{
-        console.log("You lose!");
     }
 }
 

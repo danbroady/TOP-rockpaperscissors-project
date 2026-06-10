@@ -1,8 +1,5 @@
 /* RPS styles */
 
-
-
-
 body {
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: 18px;
@@ -31,14 +28,14 @@ body {
 h1 {
     margin: 0px;
     padding: 5px;
-    font-weight: 600;
-    font-size: 40px;
+    font-weight: 900;
+    font-size: 48px;
 }
 #subtext {
     margin: 0px;
-    padding: 5px
+    padding: 5px;
+    font-weight: 200;
 }
-
 
 
 /* SCORE BOARD styles */
@@ -67,20 +64,31 @@ h1 {
 }
 
 
-
 /* ROUND INFO styles */
-#title, #count {
-    font-weight: 700;
+.round-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.round-card {
     font-size: 32px;
-    margin:  0px 8vh; 
+    font-weight: 700;
     padding: 5px 0px;
-    background-color: #d68b2a;
+    border-radius: 55px;
+    background-color: #dea255;
+
+    width: 400px;
+    margin: 10px;
+    box-shadow: 0px 10px 20px #96621e;
+}
+#title, #count {
+    margin:  0px 8vh; 
 }
 #count {
     font-size: 48px;
 }
 #result, #details {
-    margin: 20px 0px;
+    margin: 10px 0px;
 }
 
 
@@ -102,8 +110,15 @@ h1 {
     height: 250px;
     border-radius: 50%;
     border: solid 4px #d68b2a;
-    box-shadow: 0px 10px 20px #96621e; 
     margin: 15px 30px;
+
+    box-shadow: 0px 0px 5px #96621e;
+    transform: translate(0px, 0px);
+    transition: all 0.5s;
+}
+.btn-container:hover {
+    box-shadow: 0px 10px 20px #96621e;
+    transform: translate(0px, -20px);
 }
 .btn-container a {
     display: inline-block;
@@ -126,16 +141,10 @@ h2 {
 }
 
 
-
-
 /* FOOTER styles */
 footer {
     background-color: #dea255;
     padding: 5px;
     margin-top: auto;
+    box-shadow: 0px -10px 20px #96621e;
 }
-
-
-
-
-
