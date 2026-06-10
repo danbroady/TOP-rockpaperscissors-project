@@ -2,20 +2,20 @@
 function getComputerChoice(){
     switch (Math.floor(Math.random()*3)){
         case 0:
-            return "rock";
+            return "fire";
             break;
         case 1:
-            return "paper";
+            return "water";
             break;
         case 2:
-            return "scissors";
+            return "grass";
             break;
     }
 }
 
 // Player input
 function getPlayerChoice(){
-    let player = prompt("Your move. Rock, Paper or Scissors?");
+    let player = prompt("Your move. Fire, Water or Grass?");
     return player;
 }
 
@@ -31,28 +31,28 @@ function playGame(){
         let computerSelection = getComputerChoice().toLowerCase();  
 
         switch (playerSelection){
-            case "rock":
-                if (computerSelection == "paper"){
+            case "fire":
+                if (computerSelection == "water"){
                     playerLoss()
-                } else if (computerSelection == "scissors"){
+                } else if (computerSelection == "grass"){
                     playerWin()
                 } else{
                     playerDraw()
                 }
                 break;
-            case "paper":
-                if (computerSelection == "scissors"){
+            case "water":
+                if (computerSelection == "grass"){
                     playerLoss()
-                } else if (computerSelection == "rock"){
+                } else if (computerSelection == "fire"){
                     playerWin()
                 } else{
                     playerDraw()
                 }
                 break;
             default:
-                if (computerSelection == "rock"){
+                if (computerSelection == "fire"){
                     playerLoss()
-                } else if (computerSelection == "paper"){
+                } else if (computerSelection == "water"){
                     playerWin()
                 } else{
                     playerDraw()
@@ -77,9 +77,9 @@ function playGame(){
     }
     
     // Game loop
-    while (playerScore<5 && computerScore<5){
-        playRound() // Play rounds until one player scores 5 points
-    }
+    // while (playerScore<5 && computerScore<5){
+    //     playRound() // Play rounds until one player scores 5 points
+    // }
 
     // Final result
     if (playerScore > computerScore){
