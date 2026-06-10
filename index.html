@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
     <script src="script.js"></script>
-    <link href="styles.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <!-- HEADER -->
     <div class="header">
         <h1>Fire | Water | Grass</h1>
-        <p><em>A 'rock, paper, scissors' game</em></p>
+        <p id="subtext"><em>A 'rock, paper, scissors' game</em></p>
     </div>
 
     <!-- SCORE BOARD -->
@@ -22,6 +22,7 @@
             <p>Player</p>
             <p id="player-score">0</p>
         </div>
+        <div id="score-divider"></div>
         <div id="computer-info">
             <p>Computer</p>
             <p id="computer-score">0</p>
@@ -29,26 +30,36 @@
      </div>
 
     <!-- ROUND INFO -->
-    <div id="round-info">
-        <p>Round</p>
-        <p id="round-count">0</p>
-        <p id="round-result">[CHANGE] You win!</p>
-        <p id="round-details">[CHANGE] Fire beats grass!</p>
+    <div class="round-info">
+        <p id="title">Round</p>
+        <p id="count">0</p>
+        <p id="result"></p>
+        <p id="details"><em></em></p>
     </div>
    
     <!-- GAMEPLAY -->
     <div class="game">
         <p>Take your pick</p>
         <div class="player-btns">
-            <a id="fire"><img src="./images/fire.svg" style="width:250px"></a>
-            <a id="water"><img src="./images/water.svg" style="width:250px"></a>
-            <a id="grass"><img src="./images/grass.svg" style="width:200px"></a>
+            <div class="btn-container">
+                <a id="fire" href="#"><img src="./images/fire.svg" style="width:250px"></a>
+            </div>
+            <div class="btn-container">
+                <a id="water" href="#"><img id="water-img" src="./images/water.svg" style="width:220px"></a>
+            </div>
+            <div class="btn-container">
+                <a id="grass" href="#"><img id="grass-img"src="./images/grass.svg" style="width:200px"></a>
+            </div>
         </div>
     </div>
 
     <!-- FINAL RESULT -->
     <div class="final-result">
-        <h3 id="result">[CHANGE] YOU WIN</h3>
+        <h2 id="result"><strong></strong></h2>
     </div>
+
+
+    <!-- FOOTER -->
+    <footer><em>Created by Dan</em></footer>
 </body>
 </html>

@@ -1,12 +1,141 @@
 /* RPS styles */
 
-* {
-    outline: solid 2px red;
-}
+
+
 
 body {
-    font-family: 'Roboto', Arial, sans-serif;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 18px;
+    color: #2a1b08;
+    text-align: center;
+    margin: 0px;
+
+    display: flex;
+    min-height : 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    background-image: linear-gradient(to bottom, #EACDA3, #E6B980);
 }
+
+
+/* HEADER styles*/
+.header {
+    margin: 0px;
+    top: 0px;
+    position: sticky;
+    background-color: #dea255;
+    z-index: 100; /* prevent anchor-img clip paths from clipping header */
+    box-shadow: 0px 10px 20px #96621e;
+}
+h1 {
+    margin: 0px;
+    padding: 5px;
+    font-weight: 600;
+    font-size: 40px;
+}
+#subtext {
+    margin: 0px;
+    padding: 5px
+}
+
+
+
+/* SCORE BOARD styles */
+.score-board {
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    margin: 30px 0px;
+}
+.score-board p {
+    margin: 15px 1px;
+}
+#player-info, #computer-info{
+    margin: 0;
+    text-align: right;
+    border-right: 3px dashed #2a1b08;
+    font-size: 48px;
+    flex: 1;
+    padding: 0px 30px;
+}
+#computer-info{
+    text-align: left;
+    border-left: 3px dashed #2a1b08;
+    border-right: none;
+}
+
+
+
+/* ROUND INFO styles */
+#title, #count {
+    font-weight: 700;
+    font-size: 32px;
+    margin:  0px 8vh; 
+    padding: 5px 0px;
+    background-color: #d68b2a;
+}
+#count {
+    font-size: 48px;
+}
+#result, #details {
+    margin: 20px 0px;
+}
+
+
+/* GAME styles */
+.game p {
+    font-size: 24px;
+    /* font-style: italic; */
+    font-weight: 600;
+    margin: 20px 0px 5px 0px;
+}
+.player-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 25px; 
+}
+.btn-container {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: solid 4px #d68b2a;
+    box-shadow: 0px 10px 20px #96621e; 
+    margin: 15px 30px;
+}
+.btn-container a {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    clip-path: circle(50%);
+    background-color: #dea255;
+}
+#water-img{
+    padding: 15px;
+}
+#grass-img {
+    padding: 25px;
+}
+
+
+/* FINAL RESULT styles*/
+h2 {
+    font-size: 48px;
+}
+
+
+
+
+/* FOOTER styles */
+footer {
+    background-color: #dea255;
+    padding: 5px;
+    margin-top: auto;
+}
+
+
 
 
 
